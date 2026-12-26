@@ -25,9 +25,13 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = ""
 
     def get_cors_origins(self) -> list[str]:
-        base = ["http://localhost:3000", "http://127.0.0.1:3000"]
+        base = [
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "https://sentinel-mcp-delta.vercel.app",
+        ]
         extra_raw = os.getenv("CORS_ORIGINS", self.CORS_ORIGINS)
-        extras = [o.strip() for o in extra_raw.split(",") if o.strip()]
+        extras = [o.strip().rstrip("/") for o in extra_raw.split(",") if o.strip()]
         seen: set[str] = set()
         result: list[str] = []
         for origin in base + extras:

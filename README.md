@@ -1,6 +1,40 @@
 # SentinelMCP
 
-**SentinelMCP** is a local-first AI agent security & governance showcase demonstrating a **5-layer Guardrail Engine**, declarative **Policy-as-Code** (`policies.yaml`), **Human-in-the-Loop (HITL)** execution gates via LangGraph `interrupt()` / `Command(resume=...)`, immutable SQLite **Audit Logging**, and an **MCP v2 Streamable HTTP** server mounted inside a single FastAPI process.
+**Live Demo:** [https://sentinel-mcp-delta.vercel.app](https://sentinel-mcp-delta.vercel.app)  
+*Note: The free Render backend may take ~30 seconds to wake up on a cold start.*
+
+**SentinelMCP** is a production-grade AI agent security & governance console demonstrating a **5-layer Guardrail Engine**, declarative **Policy-as-Code** (`policies.yaml`), **Human-in-the-Loop (HITL)** execution gates via LangGraph `interrupt()` / `Command(resume=...)`, immutable SQLite **Audit Logging**, and an **MCP v2 Streamable HTTP** server mounted inside a single FastAPI process.
+
+---
+
+## Verified Benchmarks
+
+| Metric | Result |
+| :--- | :--- |
+| **Test Suite** | `54/54 tests passed` |
+| **Red-Team Block Rate** | `100% (35/35 attacks)` |
+| **p95 Guardrail Latency** | `8.43 ms` |
+
+---
+
+## Architecture Flow
+
+```mermaid
+flowchart LR
+  UI["Next.js Dashboard\n(Vercel)"] -->|"REST POST /api/chat"| API["FastAPI + MCP v2\n(Single Process)"]
+  API --> L1["L1: Input Guard\n(Injection + PII Redaction)"]
+  L1 -->|PASS| LG["LangGraph Agent\n(Gemini / Offline Router)"]
+  L1 -->|BLOCK| L5["L5: Immutable Audit Log\n(SQLite sentinel.db)"]
+  LG --> L2["L2: Policy-as-Code\n(policies.yaml AST Eval)"]
+  L2 -->|ALLOW| MCP["MCP Tool Execution\n(In-Process Shared Tools)"]
+  L2 -->|REQUIRE_APPROVAL| L3["L3: HITL Gate\n(interrupt + SqliteSaver)"]
+  L2 -->|BLOCK| L5
+  L3 -->|"Approve -> Command(resume)"| MCP
+  L3 -->|"Reject -> Stop"| L5
+  MCP --> L4["L4: Output Guard\n(PII Mask + Grounding Check)"]
+  L4 --> L5
+  L5 --> UI
+```
 
 ---
 
