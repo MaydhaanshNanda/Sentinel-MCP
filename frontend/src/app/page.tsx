@@ -31,7 +31,7 @@ export default function SentinelDashboardPage() {
   } = useSentinelChat();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#FAFAFA] text-[#111827]">
+    <div className="flex min-h-dvh flex-col bg-[#09090B] text-[#F4F4F5]">
       <TopBar
         health={health}
         healthError={healthError}

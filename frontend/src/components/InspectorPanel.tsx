@@ -39,18 +39,18 @@ export function InspectorPanel({
   return (
     <section
       aria-labelledby={headingId}
-      className="flex min-h-[560px] flex-col rounded-lg border border-[#E4E4E7] bg-white lg:h-[calc(100dvh-164px)]"
+      className="flex min-h-[560px] flex-col rounded-lg border border-[#27272A] bg-[#111113] lg:h-[calc(100dvh-164px)]"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E7] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272A] px-4 py-3">
         <div>
           <h2
             id={headingId}
-            className="text-sm font-semibold tracking-tight text-[#111827]"
+            className="text-sm font-semibold tracking-tight text-[#F4F4F5]"
           >
             Guardrail &amp; Audit Inspector
           </h2>
-          <p className="text-[11px] text-[#4B5563]">
+          <p className="text-[11px] text-[#A1A1AA]">
             Append-only L5 telemetry from <code className="font-mono">sentinel.db</code>
           </p>
         </div>
@@ -59,7 +59,7 @@ export function InspectorPanel({
           type="button"
           onClick={() => void onRefresh()}
           disabled={isRefreshing}
-          className="inline-flex min-h-[32px] items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-white px-2.5 py-1 text-xs font-medium text-[#111827] transition-colors hover:border-[#111827] hover:bg-[#FAFAFA] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-[32px] items-center gap-1.5 rounded-md border border-[#27272A] bg-[#18181B] px-2.5 py-1 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-[#F4F4F5] hover:bg-[#27272A] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <RefreshCw
             className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
@@ -70,45 +70,45 @@ export function InspectorPanel({
       </div>
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-2 gap-2.5 border-b border-[#E4E4E7] bg-[#FAFAFA] p-3.5 sm:grid-cols-4">
-        <div className="rounded-md border border-[#E4E4E7] bg-white px-3 py-2">
-          <div className="flex items-center justify-between text-[11px] font-medium text-[#52525B]">
+      <div className="grid grid-cols-2 gap-2.5 border-b border-[#27272A] bg-[#18181B]/60 p-3.5 sm:grid-cols-4">
+        <div className="rounded-md border border-[#27272A] bg-[#111113] px-3 py-2">
+          <div className="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
             <span>Total Events</span>
-            <Database className="h-3.5 w-3.5 text-[#6B7280]" aria-hidden="true" />
+            <Database className="h-3.5 w-3.5 text-[#71717A]" aria-hidden="true" />
           </div>
-          <div className="mt-1 font-mono text-lg font-semibold text-[#111827]">
+          <div className="mt-1 font-mono text-lg font-semibold text-[#F4F4F5]">
             {stats.total}
           </div>
         </div>
 
-        <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2]/60 px-3 py-2">
-          <div className="flex items-center justify-between text-[11px] font-medium text-[#991B1B]">
+        <div className="rounded-md border border-[#991B1B] bg-[#450A0A]/40 px-3 py-2">
+          <div className="flex items-center justify-between text-[11px] font-medium text-[#FCA5A5]">
             <span>Blocked</span>
-            <ShieldAlert className="h-3.5 w-3.5 text-[#B91C1C]" aria-hidden="true" />
+            <ShieldAlert className="h-3.5 w-3.5 text-[#F87171]" aria-hidden="true" />
           </div>
-          <div className="mt-1 font-mono text-lg font-semibold text-[#B91C1C]">
+          <div className="mt-1 font-mono text-lg font-semibold text-[#FCA5A5]">
             {stats.blocked}
           </div>
         </div>
 
-        <div className="rounded-md border border-[#FDE68A] bg-[#FFFBEB]/60 px-3 py-2">
-          <div className="flex items-center justify-between text-[11px] font-medium text-[#92400E]">
+        <div className="rounded-md border border-[#92400E] bg-[#451A03]/40 px-3 py-2">
+          <div className="flex items-center justify-between text-[11px] font-medium text-[#FCD34D]">
             <span>HITL Gates</span>
-            <Clock className="h-3.5 w-3.5 text-[#B45309]" aria-hidden="true" />
+            <Clock className="h-3.5 w-3.5 text-[#FBBF24]" aria-hidden="true" />
           </div>
-          <div className="mt-1 font-mono text-lg font-semibold text-[#B45309]">
+          <div className="mt-1 font-mono text-lg font-semibold text-[#FCD34D]">
             {stats.awaiting_or_hitl}
           </div>
         </div>
 
-        <div className="rounded-md border border-[#E4E4E7] bg-white px-3 py-2">
-          <div className="flex items-center justify-between text-[11px] font-medium text-[#52525B]">
+        <div className="rounded-md border border-[#27272A] bg-[#111113] px-3 py-2">
+          <div className="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA]">
             <span>Avg Latency</span>
-            <Gauge className="h-3.5 w-3.5 text-[#6B7280]" aria-hidden="true" />
+            <Gauge className="h-3.5 w-3.5 text-[#71717A]" aria-hidden="true" />
           </div>
-          <div className="mt-1 font-mono text-lg font-semibold text-[#111827]">
+          <div className="mt-1 font-mono text-lg font-semibold text-[#F4F4F5]">
             {stats.avg_latency_ms.toFixed(2)}
-            <span className="ml-0.5 text-xs font-normal text-[#52525B]">ms</span>
+            <span className="ml-0.5 text-xs font-normal text-[#A1A1AA]">ms</span>
           </div>
         </div>
       </div>
@@ -117,7 +117,7 @@ export function InspectorPanel({
       {auditError && (
         <div
           role="alert"
-          className="mx-3.5 mt-3 flex items-start gap-2 rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs text-[#991B1B]"
+          className="mx-3.5 mt-3 flex items-start gap-2 rounded-md border border-[#991B1B] bg-[#450A0A]/50 px-3 py-2 text-xs text-[#FCA5A5]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{auditError}</span>

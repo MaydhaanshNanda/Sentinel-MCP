@@ -33,16 +33,16 @@ function getVerdictTheme(verdict: string) {
     case "EXECUTED":
       return {
         container:
-          "border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:border-[#6EE7B7]",
-        badge: "bg-[#D1FAE5] text-[#047857]",
+          "border-[#065F46] bg-[#064E3B]/35 text-[#6EE7B7] hover:border-[#10B981]",
+        badge: "bg-[#064E3B]/70 text-[#A7F3D0]",
         Icon: verdict === "PASS" || verdict === "ALLOW" ? ShieldCheck : CheckCircle2,
       };
     case "REQUIRE_APPROVAL":
     case "FLAGGED":
       return {
         container:
-          "border-[#FDE68A] bg-[#FFFBEB] text-[#92400E] hover:border-[#FCD34D]",
-        badge: "bg-[#FEF3C7] text-[#B45309]",
+          "border-[#92400E] bg-[#451A03]/40 text-[#FCD34D] hover:border-[#D97706]",
+        badge: "bg-[#78350F]/60 text-[#FDE68A]",
         Icon: verdict === "REQUIRE_APPROVAL" ? Clock : AlertTriangle,
       };
     case "BLOCK":
@@ -51,8 +51,8 @@ function getVerdictTheme(verdict: string) {
     default:
       return {
         container:
-          "border-[#FECACA] bg-[#FEF2F2] text-[#991B1B] hover:border-[#FCA5A5]",
-        badge: "bg-[#FEE2E2] text-[#B91C1C]",
+          "border-[#991B1B] bg-[#450A0A]/40 text-[#FCA5A5] hover:border-[#DC2626]",
+        badge: "bg-[#7F1D1D]/60 text-[#FECACA]",
         Icon: verdict === "BLOCK" ? ShieldAlert : XCircle,
       };
   }
@@ -94,12 +94,12 @@ export function StepPill({ item }: StepPillProps) {
       </button>
 
       {expanded && (
-        <div className="mt-1 rounded-md border border-[#E4E4E7] bg-white px-2.5 py-2 text-xs text-[#374151] shadow-xs">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#4B5563]">
+        <div className="mt-1 rounded-md border border-[#27272A] bg-[#09090B] px-2.5 py-2 text-xs text-[#D4D4D8] shadow-xs">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#A1A1AA]">
             <span>risk:{item.risk_level}</span>
             {item.tool_name && <span>tool:{item.tool_name}</span>}
           </div>
-          <p className="mt-1 leading-relaxed text-[#111827]">{item.reason}</p>
+          <p className="mt-1 leading-relaxed text-[#F4F4F5]">{item.reason}</p>
         </div>
       )}
     </div>

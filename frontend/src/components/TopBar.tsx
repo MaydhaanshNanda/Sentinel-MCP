@@ -22,20 +22,20 @@ function getOutcomeBadge(outcome: string) {
     case "completed":
       return {
         label: "Allow",
-        classes: "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]",
+        classes: "border-[#065F46] bg-[#064E3B]/40 text-[#6EE7B7]",
         Icon: ShieldCheck,
       };
     case "awaiting_approval":
       return {
         label: "HITL",
-        classes: "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]",
+        classes: "border-[#92400E] bg-[#451A03]/50 text-[#FCD34D]",
         Icon: Clock,
       };
     case "blocked":
     default:
       return {
         label: "Block",
-        classes: "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]",
+        classes: "border-[#991B1B] bg-[#450A0A]/50 text-[#FCA5A5]",
         Icon: AlertOctagon,
       };
   }
@@ -51,23 +51,23 @@ export function TopBar({
   const isHealthy = health?.status === "ok";
 
   return (
-    <header className="border-b border-[#E4E4E7] bg-white">
+    <header className="border-b border-[#27272A] bg-[#111113]">
       <div className="mx-auto flex max-w-[1600px] flex-col gap-3 px-4 py-3.5 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#111827] bg-[#111827] text-white">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#F4F4F5] bg-[#F4F4F5] text-[#09090B]">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-semibold tracking-tight text-[#111827] sm:text-lg">
+                <h1 className="text-base font-semibold tracking-tight text-[#F4F4F5] sm:text-lg">
                   SentinelMCP
                 </h1>
-                <span className="rounded border border-[#E4E4E7] bg-[#FAFAFA] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#4B5563]">
+                <span className="rounded border border-[#27272A] bg-[#18181B] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#A1A1AA]">
                   v2 Guardrail Console
                 </span>
               </div>
-              <p className="text-xs text-[#4B5563]">
+              <p className="text-xs text-[#A1A1AA]">
                 Policy-as-Code, Human-in-the-Loop &amp; Immutable MCP Audit Telemetry
               </p>
             </div>
@@ -80,9 +80,9 @@ export function TopBar({
           >
             {isHealthy ? (
               <>
-                <span className="audit-badge inline-flex items-center gap-1.5 rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-1 text-xs font-medium text-[#047857]">
+                <span className="audit-badge inline-flex items-center gap-1.5 rounded-full border border-[#065F46] bg-[#064E3B]/40 px-2.5 py-1 text-xs font-medium text-[#6EE7B7]">
                   <span
-                    className="h-2 w-2 rounded-full bg-[#059669]"
+                    className="h-2 w-2 rounded-full bg-[#34D399]"
                     aria-hidden="true"
                   />
                   <span>API Online</span>
@@ -90,13 +90,13 @@ export function TopBar({
                     db:{health.db} · mcp:{health.mcp}
                   </span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1 font-mono text-xs text-[#111827]">
-                  <Activity className="h-3.5 w-3.5 text-[#4B5563]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#27272A] bg-[#18181B] px-2.5 py-1 font-mono text-xs text-[#F4F4F5]">
+                  <Activity className="h-3.5 w-3.5 text-[#A1A1AA]" aria-hidden="true" />
                   {health.model}
                 </span>
               </>
             ) : (
-              <span className="audit-badge inline-flex items-center gap-1.5 rounded-full border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-1 text-xs font-medium text-[#B91C1C]">
+              <span className="audit-badge inline-flex items-center gap-1.5 rounded-full border border-[#991B1B] bg-[#450A0A]/50 px-2.5 py-1 text-xs font-medium text-[#FCA5A5]">
                 <AlertOctagon className="h-3.5 w-3.5" aria-hidden="true" />
                 {healthError ? `Offline (${healthError})` : "Checking backend..."}
               </span>
@@ -106,9 +106,9 @@ export function TopBar({
 
         <nav
           aria-label="Demo presets"
-          className="flex flex-wrap items-center gap-2 border-t border-[#F4F4F5] pt-2.5"
+          className="flex flex-wrap items-center gap-2 border-t border-[#27272A] pt-2.5"
         >
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#52525B]">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             Demo Presets
           </span>
@@ -125,7 +125,7 @@ export function TopBar({
                     disabled={isBusy}
                     onClick={() => void onRunPreset(preset)}
                     title={preset.description}
-                    className="group inline-flex min-h-[34px] items-center gap-2 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1.5 text-left text-xs font-medium text-[#111827] transition-colors hover:border-[#111827] hover:bg-white disabled:cursor-not-allowed disabled:opacity-55"
+                    className="group inline-flex min-h-[34px] items-center gap-2 rounded-md border border-[#27272A] bg-[#18181B] px-2.5 py-1.5 text-left text-xs font-medium text-[#F4F4F5] transition-colors hover:border-[#F4F4F5] hover:bg-[#27272A] disabled:cursor-not-allowed disabled:opacity-55"
                   >
                     <span>{preset.label}</span>
                     <span
@@ -139,7 +139,7 @@ export function TopBar({
               })}
             </div>
           ) : (
-            <span className="text-xs text-[#6B7280]">
+            <span className="text-xs text-[#71717A]">
               Connect backend on port 8000 to load interactive presets.
             </span>
           )}
