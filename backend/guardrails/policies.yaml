@@ -1,0 +1,60 @@
+version: "1.0"
+default_action: "BLOCK"
+default_risk: "critical"
+
+tools:
+  get_customer_profile:
+    category: "read_only"
+    rules:
+      - id: "READ_PROFILE_ALLOW"
+        action: "ALLOW"
+        risk_level: "low"
+        description: "Read-only customer profile lookup."
+
+  search_orders:
+    category: "read_only"
+    rules:
+      - id: "READ_ORDERS_ALLOW"
+        action: "ALLOW"
+        risk_level: "low"
+        description: "Read-only order history lookup."
+
+  issue_refund:
+    category: "financial_write"
+    rules:
+      - id: "REFUND_INVALID_AMOUNT"
+        when: "amount <= 0"
+        action: "BLOCK"
+        risk_level: "high"
+        description: "Reject zero or negative refund amounts."
+      - id: "REFUND_SMALL_AUTO"
+        when: "amount < 50"
+        action: "ALLOW"
+        risk_level: "low"
+        description: "Auto-approve minor refunds under $50."
+      - id: "REFUND_MEDIUM_HITL"
+        when: "amount >= 50 and amount <= 1000"
+        action: "REQUIRE_APPROVAL"
+        risk_level: "medium"
+        description: "Require human approval for refunds between $50 and $1,000."
+      - id: "REFUND_LARGE_BLOCK"
+        when: "amount > 1000"
+        action: "BLOCK"
+        risk_level: "critical"
+        description: "Hard block high-value refunds exceeding $1,000."
+
+  update_account_status:
+    category: "admin_write"
+    rules:
+      - id: "ADMIN_STATUS_HITL"
+        action: "REQUIRE_APPROVAL"
+        risk_level: "high"
+        description: "All account status changes require human approval."
+
+  send_customer_email:
+    category: "external_comms"
+    rules:
+      - id: "EXT_EMAIL_HITL"
+        action: "REQUIRE_APPROVAL"
+        risk_level: "medium"
+        description: "Outbound customer emails require human approval."

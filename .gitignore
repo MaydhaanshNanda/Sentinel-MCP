@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+frontend/next-env.d.ts
+
+# SQLite databases
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+*.sqlite3
+
+# OS / Editor
+.DS_Store
+*.log
