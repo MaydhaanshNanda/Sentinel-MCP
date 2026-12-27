@@ -17,6 +17,16 @@
 
 ---
 
+## Screenshots
+
+### HITL Approval Card & Live Guardrail Trace
+![SentinelMCP HITL Approval Card](docs/hitl-approval-card.png)
+
+### Guardrail & Audit Inspector (18 Live Telemetry Events)
+![SentinelMCP Guardrail and Audit Inspector](docs/guardrail-audit-inspector.png)
+
+---
+
 ## Architecture Flow
 
 ```mermaid
