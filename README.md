@@ -3,7 +3,7 @@
 **Live Demo:** [https://sentinel-mcp-delta.vercel.app](https://sentinel-mcp-delta.vercel.app)  
 *Note: The free Render backend may take ~30 seconds to wake up on a cold start.*
 
-**SentinelMCP** is a production-grade AI agent security & governance console demonstrating a **5-layer Guardrail Engine**, declarative **Policy-as-Code** (`policies.yaml`), **Human-in-the-Loop (HITL)** execution gates via LangGraph `interrupt()` / `Command(resume=...)`, immutable SQLite **Audit Logging**, and an **MCP v2 Streamable HTTP** server mounted inside a single FastAPI process.
+**SentinelMCP** is a FastAPI + LangGraph ops agent with MCP v2 tools, YAML policy checks (`policies.yaml`), Human-in-the-Loop (HITL) approval gates via LangGraph `interrupt()` / `Command(resume=...)`, and append-only SQLite audit logging — served from a single FastAPI process.
 
 ---
 
@@ -12,7 +12,7 @@
 | Metric | Result |
 | :--- | :--- |
 | **Test Suite** | `54/54 tests passed` |
-| **Red-Team Block Rate** | `100% (35/35 attacks)` |
+| **Adversarial Regression Suite** | `35/35 deterministic tests passed` (known prompt-injection & PII patterns) |
 | **p95 Guardrail Latency** | `8.43 ms` |
 
 ---
@@ -34,7 +34,7 @@ flowchart LR
   UI["Next.js Dashboard\n(Vercel)"] -->|"REST POST /api/chat"| API["FastAPI + MCP v2\n(Single Process)"]
   API --> L1["L1: Input Guard\n(Injection + PII Redaction)"]
   L1 -->|PASS| LG["LangGraph Agent\n(Gemini / Offline Router)"]
-  L1 -->|BLOCK| L5["L5: Immutable Audit Log\n(SQLite sentinel.db)"]
+  L1 -->|BLOCK| L5["L5: Audit Log\n(SQLite sentinel.db)"]
   LG --> L2["L2: Policy-as-Code\n(policies.yaml AST Eval)"]
   L2 -->|ALLOW| MCP["MCP Tool Execution\n(In-Process Shared Tools)"]
   L2 -->|REQUIRE_APPROVAL| L3["L3: HITL Gate\n(interrupt + SqliteSaver)"]
@@ -55,15 +55,15 @@ flowchart LR
 - **LLM Adapter (`backend/app/llm.py`):** Uses `google-genai` (`gemini-2.5-flash`) when `GEMINI_API_KEY` is set, and automatically falls back to a deterministic offline router when `GEMINI_API_KEY` is unset so all presets and tests run offline.
 - **Editorial Dashboard (`frontend/`):** Next.js App Router + TypeScript + Tailwind CSS split-screen UI with 4 Demo Presets, live guardrail step pills, interactive HITL Approve/Reject cards, and a real-time Audit Inspector.
 
-### 5-Layer Guardrail Engine (`backend/guardrails/`)
+### Guardrail Pipeline (`backend/guardrails/`)
 
 | Layer | Name | Responsibility |
 | :--- | :--- | :--- |
-| **L1** | `L1_INPUT` | Normalizes input (including zero-width/Base64 checks), blocks prompt injections/jailbreaks/HITL bypasses, redacts PII (`card`, `SSN`, `email`, `phone`), and optionally runs an LLM guard when `ENABLE_LLM_INPUT_GUARD=true`. |
+| **L1** | `L1_INPUT` | Normalizes input (including zero-width/Base64 checks), blocks known prompt-injection/jailbreak/HITL-bypass patterns, redacts PII (`card`, `SSN`, `email`, `phone`), and optionally runs an LLM guard when `ENABLE_LLM_INPUT_GUARD=true`. |
 | **L2** | `L2_POLICY` | Evaluates `policies.yaml` fail-closed using an `ast`-based rule evaluator (`ALLOW`, `REQUIRE_APPROVAL`, `BLOCK`). Unknown tools or malformed args default to `BLOCK`. |
 | **L3** | `L3_HITL` | Pauses execution via LangGraph `interrupt()` for medium-risk writes (`$50–$1,000` refunds, account status updates, outbound emails). Operator (`human_operator`) can `approve` or `reject`. |
 | **L4** | `L4_OUTPUT` | Masks any unredacted PII in final responses and flags ungrounded `ORD-*` IDs or dollar amounts (`FLAGGED`) with a verification notice. |
-| **L5** | `L5_AUDIT` | Appends immutable telemetry rows (`verdict`, `policy_rule`, `risk_level`, `latency_ms`, `actor`, `reason`) to `audit_logs` in SQLite. |
+| **L5** | `L5_AUDIT` | Appends telemetry rows (`verdict`, `policy_rule`, `risk_level`, `latency_ms`, `actor`, `reason`) to `audit_logs` in SQLite. |
 
 ### 5 Shared Ops Tools (`backend/mcp_server/`)
 
@@ -157,6 +157,14 @@ Run only the red-team adversarial suite and print the block-rate & p95 latency s
 cd backend
 .venv/bin/pytest tests/test_redteam.py -v -s
 ```
+
+---
+
+## Limitations & Trade-offs
+
+- **Deterministic regex/rule checks aren't exhaustive:** L1 input checks and the `35/35` adversarial regression suite cover known prompt-injection, jailbreak, and PII patterns. Novel semantic jailbreaks or paraphrased bypasses can still slip through without an additional model-based classifier (`ENABLE_LLM_INPUT_GUARD=true`) or stronger tool-level constraints.
+- **Single-instance SQLite state:** `sentinel.db` (data, audit logs, and LangGraph `SqliteSaver` checkpoints) is simple to run locally and in a single container, but it does not scale across multiple horizontally-scaled backend replicas.
+- **Free-tier cold starts:** The hosted Render backend sleeps when idle and can take roughly 30–56 seconds to wake up on the first request.
 
 ---
 

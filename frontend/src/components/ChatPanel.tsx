@@ -153,8 +153,8 @@ export function ChatPanel({
             </h3>
             <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#A1A1AA]">
               Select a Demo Preset above or send an operations prompt below. Every
-              turn traverses L1 Input Guard, L2 Policy-as-Code, L3 HITL Gate, and
-              L4 Output Grounding before writing immutable L5 audit telemetry.
+              turn runs through input checks, YAML policy rules, HITL approval
+              when required, and output checks before logging to SQLite.
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-2 font-mono text-[11px] text-[#A1A1AA]">
               <span className="rounded border border-[#27272A] bg-[#111113] px-2 py-1">

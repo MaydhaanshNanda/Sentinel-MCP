@@ -68,7 +68,7 @@ export function TopBar({
                 </span>
               </div>
               <p className="text-xs text-[#A1A1AA]">
-                Policy-as-Code, Human-in-the-Loop &amp; Immutable MCP Audit Telemetry
+                YAML policy checks, HITL approval gates &amp; SQLite audit logs
               </p>
             </div>
           </div>

@@ -224,7 +224,7 @@ export function AuditTable({
       >
         <table className="audit-table text-left text-xs">
           <caption id={captionId} className="visually-hidden">
-            Immutable SentinelMCP guardrail audit log entries
+            SentinelMCP guardrail audit log entries
           </caption>
           <thead>
             <tr className="border-b border-[#27272A] text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">

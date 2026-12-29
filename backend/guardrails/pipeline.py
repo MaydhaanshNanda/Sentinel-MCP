@@ -46,7 +46,7 @@ def persist_trace_items(
     tool_args: dict[str, Any] | None = None,
     db_path: str | Path | None = None,
 ) -> None:
-    """Persist each guardrail trace step as an immutable L5 audit_logs record."""
+    """Persist each guardrail trace step to audit_logs."""
     for item in trace_items:
         layer = str(item["layer"])
         event_type = _LAYER_EVENT_TYPE.get(layer, "guardrail_event")

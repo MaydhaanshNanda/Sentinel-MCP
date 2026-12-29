@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SentinelMCP — AI Agent Guardrail & Governance Console",
+  title: "SentinelMCP — Guardrail & Audit Console",
   description:
-    "Five-layer security guardrail inspection, Human-in-the-Loop approval controls, and immutable MCP audit telemetry.",
+    "Guardrail trace inspection, human-in-the-loop approval controls, and SQLite MCP audit logs.",
 };
 
 export default function RootLayout({

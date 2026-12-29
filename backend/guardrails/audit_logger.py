@@ -1,4 +1,4 @@
-"""Layer 5: Append-only immutable SQLite audit logger and query helpers."""
+"""Layer 5: Append-only SQLite audit logger and query helpers."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def append_audit_event(
     actor: str = "system",
     db_path: str | Path | None = None,
 ) -> int:
-    """Append an immutable audit event row to audit_logs."""
+    """Append an audit event row to audit_logs."""
     args_json = json.dumps(tool_args, sort_keys=True) if tool_args is not None else None
     created_at = utc_now_iso()
 

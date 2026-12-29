@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sentinel-mcp-backend"
 version = "0.1.0"
-description = "SentinelMCP backend: FastAPI + MCP v2 + LangGraph + 5-Layer Guardrails"
+description = "SentinelMCP backend: FastAPI + MCP v2 + LangGraph + YAML policy guardrails"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi",

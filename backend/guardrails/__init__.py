@@ -1,1 +1,1 @@
-"""5-layer guardrail engine package for SentinelMCP."""
+"""Guardrail pipeline package for SentinelMCP."""
